@@ -1,0 +1,2499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maison Lumière — Luxury Perfumery</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                DEFAULT: "#8B6914",
+                light: "#C9A84C",
+                pale: "#FDF6E3",
+                dark: "#6a4e0e",
+              },
+              ink: "#1a1410",
+              muted: "#7a6e65",
+              surface: "#FDFBF7",
+              cream: "#F5EDD8",
+              noir: "#0d0a07",
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "serif"],
+              sans: ['"DM Sans"', "sans-serif"],
+            },
+            keyframes: {
+              fadein: {
+                "0%": { opacity: "0", transform: "translateY(12px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              slideup: {
+                "0%": { opacity: "0", transform: "translateY(30px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              shimmer: {
+                "0%": { backgroundPosition: "-200% 0" },
+                "100%": { backgroundPosition: "200% 0" },
+              },
+              float: {
+                "0%,100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              toastIn: {
+                "0%": {
+                  transform: "translateX(-50%) translateY(80px)",
+                  opacity: "0",
+                },
+                "100%": {
+                  transform: "translateX(-50%) translateY(0)",
+                  opacity: "1",
+                },
+              },
+              checkPop: {
+                "0%": { transform: "scale(0) rotate(-20deg)", opacity: "0" },
+                "70%": { transform: "scale(1.15) rotate(5deg)" },
+                "100%": { transform: "scale(1) rotate(0)", opacity: "1" },
+              },
+              slideInLeft: {
+                "0%": { transform: "translateX(-100%)" },
+                "100%": { transform: "translateX(0)" },
+              },
+            },
+            animation: {
+              fadein: "fadein .45s ease both",
+              slideup: "slideup .55s ease both",
+              shimmer: "shimmer 2s linear infinite",
+              float: "float 3.5s ease-in-out infinite",
+              toast: "toastIn .3s ease both",
+              checkPop: "checkPop .6s cubic-bezier(.34,1.56,.64,1) .2s both",
+              slideInLeft: "slideInLeft .3s ease both",
+            },
+            screens: { xs: "480px" },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- BACK BTN -->
+    <button
+      id="backBtn"
+      onclick="goBack()"
+      class="fixed top-[72px] left-3 z-50 w-9 h-9 rounded-full bg-white border-2 border-gold text-gold hidden items-center justify-center cursor-pointer shadow-md hover:bg-gold hover:text-white transition-all text-sm"
+    >
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div
+      id="menuOverlay"
+      class="fixed inset-0 bg-black/50 z-40"
+      onclick="closeMobileMenu()"
+    ></div>
+
+    <!-- MOBILE SIDE MENU -->
+    <div
+      id="mobileMenu"
+      class="fixed top-0 left-0 h-full w-72 bg-white z-50 shadow-2xl flex flex-col"
+    >
+      <div
+        class="flex items-center justify-between px-6 py-4 border-b border-[#ede5d4]"
+      >
+        <div class="font-serif text-xl text-ink font-semibold">
+          Maison <span class="text-gold italic">Lumière</span>
+        </div>
+        <button onclick="closeMobileMenu()" class="text-muted text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto py-4">
+        <a
+          onclick="
+            go('home');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-3 text-sm font-semibold text-ink hover:bg-[#FDF6E3] hover:text-gold transition-colors cursor-pointer"
+          ><i class="fa-solid fa-house w-4 text-gold"></i>Home</a
+        >
+        <a
+          onclick="
+            go('shop', 'all');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-3 text-sm font-semibold text-ink hover:bg-[#FDF6E3] hover:text-gold transition-colors cursor-pointer"
+          ><i class="fa-solid fa-spray-can-sparkles w-4 text-gold"></i
+          >Collection</a
+        >
+        <a
+          onclick="
+            go('wishlist');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-3 text-sm font-semibold text-ink hover:bg-[#FDF6E3] hover:text-gold transition-colors cursor-pointer"
+          ><i class="fa-regular fa-heart w-4 text-gold"></i>Wishlist</a
+        >
+        <a
+          onclick="
+            go('cartpage');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-3 text-sm font-semibold text-ink hover:bg-[#FDF6E3] hover:text-gold transition-colors cursor-pointer"
+          ><i class="fa-solid fa-bag-shopping w-4 text-gold"></i>Cart</a
+        >
+        <a
+          onclick="
+            go('contact');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-3 text-sm font-semibold text-ink hover:bg-[#FDF6E3] hover:text-gold transition-colors cursor-pointer"
+          ><i class="fa-solid fa-envelope w-4 text-gold"></i>Contact</a
+        >
+        <div class="border-t border-[#ede5d4] my-3"></div>
+        <div
+          class="px-6 text-[10px] text-muted uppercase tracking-widest font-bold mb-2"
+        >
+          Collections
+        </div>
+        <a
+          onclick="
+            go('shop', 'floral');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-2.5 text-xs font-medium text-muted hover:text-gold cursor-pointer"
+          ><i class="fa-solid fa-seedling w-4 text-gold"></i>Floral</a
+        >
+        <a
+          onclick="
+            go('shop', 'woody');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-2.5 text-xs font-medium text-muted hover:text-gold cursor-pointer"
+          ><i class="fa-solid fa-tree w-4 text-gold"></i>Woody & Oud</a
+        >
+        <a
+          onclick="
+            go('shop', 'oriental');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-2.5 text-xs font-medium text-muted hover:text-gold cursor-pointer"
+          ><i class="fa-solid fa-moon w-4 text-gold"></i>Oriental</a
+        >
+        <a
+          onclick="
+            go('shop', 'fresh');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-2.5 text-xs font-medium text-muted hover:text-gold cursor-pointer"
+          ><i class="fa-solid fa-droplet w-4 text-gold"></i>Fresh</a
+        >
+        <a
+          onclick="
+            go('shop', 'musk');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-2.5 text-xs font-medium text-muted hover:text-gold cursor-pointer"
+          ><i class="fa-solid fa-circle-half-stroke w-4 text-gold"></i>Musk</a
+        >
+        <a
+          onclick="
+            go('shop', 'gourmand');
+            closeMobileMenu();
+          "
+          class="flex items-center gap-3 px-6 py-2.5 text-xs font-medium text-muted hover:text-gold cursor-pointer"
+          ><i class="fa-solid fa-jar w-4 text-gold"></i>Gourmand</a
+        >
+      </div>
+      <div class="px-6 py-4 border-t border-[#ede5d4]">
+        <div id="mobileAuthArea"></div>
+      </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- AUTH -->
+    <div class="modal-bg" id="authModal">
+      <div
+        class="bg-white rounded w-full max-w-[420px] relative shadow-2xl"
+        style="animation: slideup 0.35s ease both"
+      >
+        <button
+          onclick="closeAuth()"
+          class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center text-muted hover:text-ink rounded-full hover:bg-gray-100 transition-colors"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="lf" class="p-7 sm:p-8">
+          <div class="text-gold text-2xl mb-1">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-light tracking-wide mb-1">
+            Welcome Back
+          </h2>
+          <p class="text-muted text-xs tracking-wide mb-5">
+            Sign in to your Maison Lumière account
+          </p>
+          <div class="mb-3">
+            <label
+              class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+              >Email</label
+            ><input
+              type="email"
+              id="le"
+              placeholder="you@example.com"
+              class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+            />
+          </div>
+          <div class="mb-5">
+            <label
+              class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+              >Password</label
+            ><input
+              type="password"
+              id="lp"
+              placeholder="••••••••"
+              class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+            />
+          </div>
+          <button
+            onclick="doLogin()"
+            class="w-full bg-gold text-white py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+          >
+            Sign In
+          </button>
+          <div
+            class="hidden text-xs mt-2 px-3 py-2 rounded text-center"
+            id="lm"
+          ></div>
+          <p class="text-center mt-4 text-xs text-muted">
+            No account?
+            <a
+              onclick="showReg()"
+              class="text-gold font-semibold cursor-pointer"
+              >Create one</a
+            >
+          </p>
+        </div>
+        <div id="rf" class="p-7 sm:p-8 hidden">
+          <div class="text-gold text-2xl mb-1">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-light tracking-wide mb-1">
+            Join Maison Lumière
+          </h2>
+          <p class="text-muted text-xs tracking-wide mb-5">
+            Create your exclusive fragrance account
+          </p>
+          <div class="mb-3">
+            <label
+              class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+              >Full Name</label
+            ><input
+              type="text"
+              id="rn"
+              placeholder="Your full name"
+              class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+            />
+          </div>
+          <div class="mb-3">
+            <label
+              class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+              >Email</label
+            ><input
+              type="email"
+              id="re"
+              placeholder="you@example.com"
+              class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+            />
+          </div>
+          <div class="mb-5">
+            <label
+              class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+              >Password</label
+            ><input
+              type="password"
+              id="rp"
+              placeholder="Min 6 characters"
+              class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+            />
+          </div>
+          <button
+            onclick="doReg()"
+            class="w-full bg-gold text-white py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+          >
+            Create Account
+          </button>
+          <div
+            class="hidden text-xs mt-2 px-3 py-2 rounded text-center"
+            id="rm"
+          ></div>
+          <p class="text-center mt-4 text-xs text-muted">
+            Have account?
+            <a
+              onclick="showLog()"
+              class="text-gold font-semibold cursor-pointer"
+              >Sign in</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- LOGOUT -->
+    <div class="modal-bg" id="logoutModal">
+      <div
+        class="bg-white rounded w-full max-w-[340px] p-8 text-center shadow-2xl"
+        style="animation: slideup 0.3s ease both"
+      >
+        <div
+          class="w-14 h-14 rounded-full bg-[#FDF6E3] border-2 border-[#C9A84C] flex items-center justify-center mx-auto mb-4 text-gold text-xl"
+        >
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+        <h3 class="font-serif text-xl font-light mb-2">Sign Out?</h3>
+        <p class="text-xs text-muted leading-relaxed mb-6">
+          Are you sure you want to sign out of your Maison Lumière account? Your
+          cart will be saved.
+        </p>
+        <div class="flex gap-3">
+          <button
+            onclick="closeModal('logoutModal')"
+            class="flex-1 border border-[#ede5d4] text-muted text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:border-muted transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="confirmLogout()"
+            class="flex-1 bg-gold text-white text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:bg-gold-dark transition-colors"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- CHECKOUT -->
+    <div class="modal-bg" id="checkoutModal">
+      <div
+        class="bg-white rounded w-full max-w-[560px] max-h-[90vh] overflow-y-auto shadow-2xl"
+        style="animation: slideup 0.35s ease both"
+      >
+        <div
+          class="sticky top-0 bg-white z-10 flex items-center justify-between px-5 sm:px-7 py-4 border-b border-[#ede5d4]"
+        >
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-light tracking-wide">
+              Secure Checkout
+            </h2>
+            <div class="flex items-center gap-1 mt-0.5">
+              <i class="fa-solid fa-lock text-gold text-[10px]"></i
+              ><span class="text-[10px] text-muted">256-bit SSL Encrypted</span>
+            </div>
+          </div>
+          <button
+            onclick="closeModal('checkoutModal')"
+            class="w-8 h-8 flex items-center justify-center text-muted hover:text-ink rounded-full hover:bg-gray-100"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="flex border-b border-[#ede5d4]">
+          <button
+            onclick="coStep(1)"
+            id="coTab1"
+            class="flex-1 py-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold border-b-2 border-gold bg-[#fdfbf7]"
+          >
+            <i class="fa-solid fa-location-dot mr-1"></i
+            ><span class="hidden sm:inline">Delivery</span>
+          </button>
+          <button
+            onclick="coStep(2)"
+            id="coTab2"
+            class="flex-1 py-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted border-b-2 border-transparent"
+          >
+            <i class="fa-solid fa-credit-card mr-1"></i
+            ><span class="hidden sm:inline">Payment</span>
+          </button>
+          <button
+            onclick="coStep(3)"
+            id="coTab3"
+            class="flex-1 py-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-muted border-b-2 border-transparent"
+          >
+            <i class="fa-solid fa-bag-shopping mr-1"></i
+            ><span class="hidden sm:inline">Review</span>
+          </button>
+        </div>
+        <div class="p-5 sm:p-7">
+          <div id="coPage1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label
+                  class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                  >First Name *</label
+                ><input
+                  type="text"
+                  id="coFname"
+                  placeholder="Aisha"
+                  class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                  >Last Name *</label
+                ><input
+                  type="text"
+                  id="coLname"
+                  placeholder="Khan"
+                  class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+                />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Email *</label
+              ><input
+                type="email"
+                id="coEmail"
+                placeholder="you@example.com"
+                class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+              />
+            </div>
+            <div class="mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Phone *</label
+              ><input
+                type="tel"
+                id="coPhone"
+                placeholder="+92 300 1234567"
+                class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+              />
+            </div>
+            <div class="mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Street Address *</label
+              ><input
+                type="text"
+                id="coAddr"
+                placeholder="House #, Street, Area"
+                class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-3">
+              <div>
+                <label
+                  class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                  >City *</label
+                ><input
+                  type="text"
+                  id="coCity"
+                  placeholder="Lahore"
+                  class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                  >Postal Code</label
+                ><input
+                  type="text"
+                  id="coZip"
+                  placeholder="54000"
+                  class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+                />
+              </div>
+            </div>
+            <div class="mb-5">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Notes
+                <span class="font-normal normal-case">(optional)</span></label
+              ><input
+                type="text"
+                id="coNotes"
+                placeholder="Ring bell twice…"
+                class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+              />
+            </div>
+            <button
+              onclick="coStep(2)"
+              class="w-full bg-gold text-white py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+            >
+              Continue to Payment <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+          <div id="coPage2" class="hidden">
+            <p
+              class="text-[10px] uppercase tracking-widest text-muted font-bold mb-3"
+            >
+              Select Payment Method
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+              <div
+                class="pay-opt selected flex items-center gap-2 border-2 border-[#ede5d4] rounded p-2.5 cursor-pointer hover:border-gold transition-all"
+                id="pm-card"
+                onclick="selectPay('card')"
+              >
+                <i class="fa-solid fa-credit-card text-gold"></i>
+                <div>
+                  <div class="text-[11px] font-bold">Card</div>
+                  <div class="text-[9px] text-muted">Visa / Mastercard</div>
+                </div>
+              </div>
+              <div
+                class="pay-opt flex items-center gap-2 border-2 border-[#ede5d4] rounded p-2.5 cursor-pointer hover:border-gold transition-all"
+                id="pm-cod"
+                onclick="selectPay('cod')"
+              >
+                <i class="fa-solid fa-money-bill-wave text-gold"></i>
+                <div>
+                  <div class="text-[11px] font-bold">Cash on Delivery</div>
+                  <div class="text-[9px] text-muted">Pay at doorstep</div>
+                </div>
+              </div>
+              <div
+                class="pay-opt flex items-center gap-2 border-2 border-[#ede5d4] rounded p-2.5 cursor-pointer hover:border-gold transition-all"
+                id="pm-jazzcash"
+                onclick="selectPay('jazzcash')"
+              >
+                <i class="fa-solid fa-mobile-screen text-gold"></i>
+                <div>
+                  <div class="text-[11px] font-bold">JazzCash</div>
+                  <div class="text-[9px] text-muted">Mobile wallet</div>
+                </div>
+              </div>
+              <div
+                class="pay-opt flex items-center gap-2 border-2 border-[#ede5d4] rounded p-2.5 cursor-pointer hover:border-gold transition-all"
+                id="pm-easypaisa"
+                onclick="selectPay('easypaisa')"
+              >
+                <i class="fa-solid fa-wallet text-gold"></i>
+                <div>
+                  <div class="text-[11px] font-bold">EasyPaisa</div>
+                  <div class="text-[9px] text-muted">Mobile wallet</div>
+                </div>
+              </div>
+            </div>
+            <div id="cardFields">
+              <div class="mb-3">
+                <label
+                  class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                  >Cardholder Name</label
+                ><input
+                  type="text"
+                  id="coCardName"
+                  placeholder="Name on card"
+                  class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-sans"
+                />
+              </div>
+              <div class="mb-3">
+                <label
+                  class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                  >Card Number</label
+                ><input
+                  type="text"
+                  id="coCardNum"
+                  placeholder="1234 5678 9012 3456"
+                  maxlength="19"
+                  class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm font-mono"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-3 mb-3">
+                <div>
+                  <label
+                    class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                    >Expiry</label
+                  ><input
+                    type="text"
+                    id="coExpiry"
+                    placeholder="MM / YY"
+                    maxlength="7"
+                    class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                    >CVV</label
+                  ><input
+                    type="text"
+                    id="coCvv"
+                    placeholder="123"
+                    maxlength="4"
+                    class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+            <div id="jazzFields" class="hidden mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >JazzCash Number</label
+              ><input
+                type="tel"
+                id="coJazz"
+                placeholder="03XX-XXXXXXX"
+                class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm"
+              />
+              <p class="text-[10px] text-muted mt-1.5">
+                <i class="fa-solid fa-circle-info text-gold"></i> Confirmation
+                SMS will be sent.
+              </p>
+            </div>
+            <div id="easyFields" class="hidden mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >EasyPaisa Number</label
+              ><input
+                type="tel"
+                id="coEasy"
+                placeholder="03XX-XXXXXXX"
+                class="inp w-full px-3 py-2.5 border border-[#ede5d4] rounded text-sm"
+              />
+              <p class="text-[10px] text-muted mt-1.5">
+                <i class="fa-solid fa-circle-info text-gold"></i> Confirmation
+                request will be sent.
+              </p>
+            </div>
+            <div id="codFields" class="hidden mb-3">
+              <div
+                class="bg-[#FDF6E3] border border-[#e0c97a] rounded p-3 text-xs text-[#5a3d0a] leading-relaxed"
+              >
+                <i class="fa-solid fa-truck text-gold mr-1"></i
+                ><strong>Cash on Delivery:</strong> Pay when your order arrives.
+                Keep exact change if possible.
+              </div>
+            </div>
+            <div class="flex gap-3 mt-2">
+              <button
+                onclick="coStep(1)"
+                class="flex-1 border border-[#ede5d4] text-muted text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:border-muted transition-colors"
+              >
+                <i class="fa-solid fa-arrow-left mr-1"></i>Back
+              </button>
+              <button
+                onclick="coStep(3)"
+                class="flex-1 bg-gold text-white text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:bg-gold-dark transition-colors"
+              >
+                Review Order <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+          <div id="coPage3" class="hidden">
+            <div
+              class="bg-surface rounded border border-[#ede5d4] p-4 mb-4"
+              id="coSummary"
+            ></div>
+            <div
+              class="bg-[#FDF6E3] border border-[#e0c97a] rounded p-3 mb-4 text-[11px] text-[#5a3d0a] flex items-start gap-2"
+            >
+              <i
+                class="fa-solid fa-circle-check text-gold mt-0.5 flex-shrink-0"
+              ></i
+              ><span
+                >Your order will be <strong>securely processed</strong> and
+                dispatched within 1-2 business days.</span
+              >
+            </div>
+            <div class="flex gap-3">
+              <button
+                onclick="coStep(2)"
+                class="flex-1 border border-[#ede5d4] text-muted text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:border-muted transition-colors"
+              >
+                <i class="fa-solid fa-arrow-left mr-1"></i>Back
+              </button>
+              <button
+                onclick="placeOrder()"
+                class="flex-1 bg-gold-light text-[#1a0f00] text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:bg-gold hover:text-white transition-colors"
+              >
+                <i class="fa-solid fa-lock mr-1"></i>Place Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ORDER CONFIRM -->
+    <div class="modal-bg" id="orderConfirmModal">
+      <div
+        class="bg-white rounded w-full max-w-[360px] p-8 text-center shadow-2xl"
+        style="animation: slideup 0.3s ease both"
+      >
+        <div
+          class="w-14 h-14 rounded-full bg-[#FDF6E3] border-2 border-[#C9A84C] flex items-center justify-center mx-auto mb-4 text-gold text-xl"
+        >
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3 class="font-serif text-xl font-light mb-2">Confirm Your Order?</h3>
+        <p class="text-xs text-muted leading-relaxed mb-6">
+          Please confirm your order. Your fragrance(s) will be carefully
+          packaged and dispatched.
+        </p>
+        <div class="flex gap-3">
+          <button
+            onclick="closeModal('orderConfirmModal')"
+            class="flex-1 border border-[#ede5d4] text-muted text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:border-muted"
+          >
+            Go Back
+          </button>
+          <button
+            onclick="confirmOrder()"
+            class="flex-1 bg-gold text-white text-xs font-bold uppercase tracking-wider py-2.5 rounded hover:bg-gold-dark"
+          >
+            <i class="fa-solid fa-check mr-1"></i>Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- ORDER SUCCESS -->
+    <div class="modal-bg" id="orderSuccessModal">
+      <div
+        class="bg-white rounded w-full max-w-[420px] p-8 sm:p-10 text-center shadow-2xl"
+        style="animation: slideup 0.35s ease both"
+      >
+        <div
+          class="w-20 h-20 rounded-full bg-[#FDF6E3] border-2 border-[#C9A84C] flex items-center justify-center mx-auto mb-5 text-3xl text-gold check-anim"
+        >
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="font-serif text-2xl font-light tracking-wide mb-3">
+          Order Confirmed!
+        </h2>
+        <p id="osMsg" class="text-sm text-muted leading-relaxed mb-2"></p>
+        <p
+          id="osOrder"
+          class="text-gold font-bold text-sm tracking-wide mb-7"
+        ></p>
+        <button
+          onclick="orderDone()"
+          class="bg-gold text-white px-10 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== TOPBAR ===== -->
+    <div
+      class="bg-noir text-[#d4b896] text-[10px] sm:text-[11px] px-4 sm:px-8 py-1.5 flex justify-between items-center tracking-wide"
+    >
+      <span
+        ><i class="fa-solid fa-location-dot text-gold-light mr-1.5"></i
+        ><span class="hidden sm:inline">Maison Lumière — </span>14 Rue de la
+        Paix, Paris</span
+      >
+      <span class="hidden md:flex items-center gap-1"
+        ><i class="fa-solid fa-envelope text-gold-light mr-1.5"></i
+        >contact@maisonlumiere.com
+        <span class="mx-1 opacity-40">|</span> Mon–Sat 10am–7pm</span
+      >
+    </div>
+
+    <!-- ===== NAV ===== -->
+    <nav
+      id="mainNav"
+      class="bg-white border-b border-[#ede5d4] px-4 sm:px-8 flex items-center justify-between h-16 sticky top-0 z-40"
+    >
+      <div class="flex items-center gap-3">
+        <!-- Hamburger (mobile) -->
+        <button
+          onclick="openMobileMenu()"
+          class="lg:hidden text-ink text-lg mr-1"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div
+          onclick="go('home')"
+          class="font-serif text-xl sm:text-2xl text-ink font-semibold cursor-pointer tracking-wider select-none"
+        >
+          Maison <span class="text-gold italic">Lumière</span>
+        </div>
+      </div>
+      <ul class="hidden lg:flex gap-7 list-none items-center">
+        <li>
+          <a
+            onclick="go('home')"
+            data-page="home"
+            class="nav-link text-[11px] font-semibold uppercase tracking-widest text-ink cursor-pointer hover:text-gold transition-colors"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            onclick="go('shop', 'all')"
+            data-page="shop"
+            class="nav-link text-[11px] font-semibold uppercase tracking-widest text-ink cursor-pointer hover:text-gold transition-colors"
+            >Collection</a
+          >
+        </li>
+        <li>
+          <a
+            onclick="go('wishlist')"
+            data-page="wishlist"
+            class="nav-link text-[11px] font-semibold uppercase tracking-widest text-ink cursor-pointer hover:text-gold transition-colors"
+            >Wishlist</a
+          >
+        </li>
+        <li>
+          <a
+            onclick="go('cartpage')"
+            data-page="cartpage"
+            class="nav-link text-[11px] font-semibold uppercase tracking-widest text-ink cursor-pointer hover:text-gold transition-colors"
+            >Cart</a
+          >
+        </li>
+        <li>
+          <a
+            onclick="go('contact')"
+            data-page="contact"
+            class="nav-link text-[11px] font-semibold uppercase tracking-widest text-ink cursor-pointer hover:text-gold transition-colors"
+            >Contact</a
+          >
+        </li>
+      </ul>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="go('cartpage')"
+          class="relative text-ink text-base cursor-pointer p-1.5 hover:text-gold transition-colors"
+        >
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span
+            id="cBadge"
+            class="absolute -top-1 -right-1.5 bg-gold-light text-[#3a2800] text-[9px] font-extrabold w-4 h-4 rounded-full hidden items-center justify-center"
+          ></span>
+        </button>
+        <button
+          onclick="go('wishlist')"
+          class="relative text-ink text-base cursor-pointer p-1.5 hover:text-gold transition-colors hidden sm:block"
+        >
+          <i class="fa-regular fa-heart"></i>
+          <span
+            id="wBadge"
+            class="absolute -top-1 -right-1.5 bg-gold-light text-[#3a2800] text-[9px] font-extrabold w-4 h-4 rounded-full hidden items-center justify-center"
+          ></span>
+        </button>
+        <div id="authArea"></div>
+      </div>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div class="page" id="page-home">
+      <!-- HERO -->
+      <section
+        class="relative overflow-hidden"
+        style="
+          background: linear-gradient(
+            135deg,
+            #0d0a07 0%,
+            #1c1408 40%,
+            #2a1d0b 70%,
+            #3d2a12
+          );
+          min-height: 580px;
+        "
+      >
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="
+            background: radial-gradient(
+              ellipse at 30% 50%,
+              rgba(201, 168, 76, 0.07) 0%,
+              transparent 60%
+            );
+          "
+        ></div>
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-center gap-10 min-h-[580px]"
+        >
+          <!-- Text -->
+          <div class="flex-1 z-10 text-center lg:text-left">
+            <div
+              class="inline-flex items-center gap-2 bg-[rgba(201,168,76,.12)] text-gold-light border border-[rgba(201,168,76,.3)] text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded mb-5 animate-fadein"
+            >
+              <i class="fa-solid fa-star text-[9px]"></i> Paris, Est. 1924
+            </div>
+            <h1
+              class="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-light leading-[1.05] mb-5 tracking-wide animate-slideup"
+              style="animation-delay: 0.1s"
+            >
+              The Art of<br /><em class="text-gold-light not-italic"
+                >Rare Fragrance</em
+              ><br /><span class="text-white/80">&amp; Perfumery</span>
+            </h1>
+            <p
+              class="text-[#c9b89a] text-sm sm:text-[15px] leading-relaxed mb-7 font-light max-w-[440px] mx-auto lg:mx-0 animate-slideup"
+              style="animation-delay: 0.18s"
+            >
+              Each bottle is a journey — hand-crafted with the finest
+              ingredients sourced from Grasse, Oman, and the Far East.
+            </p>
+            <div
+              class="flex flex-wrap justify-center lg:justify-start gap-4 mb-7 animate-slideup"
+              style="animation-delay: 0.22s"
+            >
+              <div class="flex items-center gap-2 text-[#b09070] text-[11px]">
+                <i
+                  class="fa-solid fa-circle-check text-gold-light text-[10px]"
+                ></i
+                >Pure Ingredients
+              </div>
+              <div class="flex items-center gap-2 text-[#b09070] text-[11px]">
+                <i
+                  class="fa-solid fa-circle-check text-gold-light text-[10px]"
+                ></i
+                >Artisan Crafted
+              </div>
+              <div class="flex items-center gap-2 text-[#b09070] text-[11px]">
+                <i
+                  class="fa-solid fa-circle-check text-gold-light text-[10px]"
+                ></i
+                >Long-lasting
+              </div>
+            </div>
+            <div
+              class="flex max-w-[420px] mx-auto lg:mx-0 overflow-hidden rounded border border-[rgba(201,168,76,.3)] shadow-xl animate-slideup"
+              style="
+                background: rgba(255, 255, 255, 0.06);
+                backdrop-filter: blur(8px);
+                animation-delay: 0.28s;
+              "
+            >
+              <input
+                type="text"
+                id="hs"
+                placeholder="Search by name, note, mood…"
+                class="flex-1 bg-transparent border-none outline-none px-4 py-3.5 text-white text-sm placeholder-[rgba(201,168,76,.45)] font-sans"
+                onkeydown="if (event.key === 'Enter') heroSearch();"
+              />
+              <button
+                onclick="heroSearch()"
+                class="bg-gold-light text-[#1a0f00] px-5 py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-gold transition-colors whitespace-nowrap"
+              >
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+            <!-- Stats -->
+            <div
+              class="flex flex-wrap justify-center lg:justify-start gap-5 sm:gap-7 mt-7 animate-fadein"
+              style="animation-delay: 0.38s"
+            >
+              <div>
+                <strong
+                  class="block font-serif text-2xl text-white leading-none"
+                  >8K+</strong
+                ><span
+                  class="text-[10px] text-[#9a8060] mt-1 block uppercase tracking-widest"
+                  >Clients</span
+                >
+              </div>
+              <div class="w-px bg-white/10 self-stretch hidden sm:block"></div>
+              <div>
+                <strong
+                  class="block font-serif text-2xl text-white leading-none"
+                  >120+</strong
+                ><span
+                  class="text-[10px] text-[#9a8060] mt-1 block uppercase tracking-widest"
+                  >Fragrances</span
+                >
+              </div>
+              <div class="w-px bg-white/10 self-stretch hidden sm:block"></div>
+              <div>
+                <strong
+                  class="block font-serif text-2xl text-white leading-none"
+                  >30+</strong
+                ><span
+                  class="text-[10px] text-[#9a8060] mt-1 block uppercase tracking-widest"
+                  >Countries</span
+                >
+              </div>
+              <div class="w-px bg-white/10 self-stretch hidden sm:block"></div>
+              <div>
+                <strong
+                  class="block font-serif text-2xl text-white leading-none"
+                  >4.9★</strong
+                ><span
+                  class="text-[10px] text-[#9a8060] mt-1 block uppercase tracking-widest"
+                  >Rating</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Hero Image — perfume bottle aesthetic -->
+          <div
+            class="flex-shrink-0 w-full lg:w-[420px] relative flex items-center justify-center py-4"
+          >
+            <!-- Decorative rings -->
+            <div
+              class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-[rgba(201,168,76,.1)]"
+            ></div>
+            <div
+              class="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-[rgba(201,168,76,.15)]"
+            ></div>
+            <!-- Glow -->
+            <div
+              class="absolute w-48 h-48 rounded-full"
+              style="
+                background: radial-gradient(
+                  circle,
+                  rgba(201, 168, 76, 0.15) 0%,
+                  transparent 70%
+                );
+                filter: blur(20px);
+              "
+            ></div>
+            <!-- Main perfume bottle image -->
+            <div class="bottle-float relative z-10">
+              <img
+                src="/assets/product-tobacco-1.jpg"
+                alt="Luxury Perfume Bottle"
+                class="w-48 sm:w-56 lg:w-64 rounded-2xl shadow-2xl object-cover"
+                style="
+                  box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.6),
+                    0 0 40px rgba(201, 168, 76, 0.2);
+                  filter: drop-shadow(0 0 30px rgba(201, 168, 76, 0.15));
+                "
+              />
+              <!-- Gold accent strip -->
+              <div
+                class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-3/4 h-1 rounded-full"
+                style="
+                  background: linear-gradient(
+                    90deg,
+                    transparent,
+                    #c9a84c,
+                    transparent
+                  );
+                "
+              ></div>
+            </div>
+            <!-- Float badge -->
+            <div
+              class="glass absolute bottom-6 right-0 sm:right-4 rounded px-3 py-2 flex items-center gap-2.5 shadow-xl border-l-2 border-gold-light animate-fadein"
+              style="animation-delay: 0.5s"
+            >
+              <div
+                class="w-8 h-8 rounded bg-[#FDF6E3] flex items-center justify-center text-gold flex-shrink-0"
+              >
+                <i class="fa-solid fa-certificate text-xs"></i>
+              </div>
+              <div>
+                <strong
+                  class="block text-[10px] font-bold text-ink uppercase tracking-wide"
+                  >New Arrivals</strong
+                ><span class="text-[10px] text-muted">12 exclusive scents</span>
+              </div>
+            </div>
+            <!-- Top float badge -->
+            <div
+              class="glass absolute top-6 left-0 sm:left-4 rounded px-3 py-2 flex items-center gap-2 shadow-xl border-l-2 border-gold-light animate-fadein"
+              style="animation-delay: 0.55s"
+            >
+              <i class="fa-solid fa-star text-gold text-xs"></i>
+              <span class="text-[10px] font-bold text-ink">Best Seller</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERKS -->
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 bg-white border-b border-[#ede5d4]"
+      >
+        <div
+          class="flex items-center gap-3 px-4 sm:px-7 py-4 border-r border-b lg:border-b-0 border-[#f5edd8] hover:bg-[#fdfaf3] transition-colors"
+        >
+          <div
+            class="w-10 h-10 rounded bg-[#FDF6E3] flex items-center justify-center text-gold flex-shrink-0"
+          >
+            <i class="fa-solid fa-truck-fast text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-ink">Free Shipping</h4>
+            <p class="text-[10px] text-muted">Orders over $120</p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-3 px-4 sm:px-7 py-4 border-b lg:border-b-0 border-[#f5edd8] hover:bg-[#fdfaf3] transition-colors"
+        >
+          <div
+            class="w-10 h-10 rounded bg-[#FDF6E3] flex items-center justify-center text-gold flex-shrink-0"
+          >
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-ink">Authentic</h4>
+            <p class="text-[10px] text-muted">100% original</p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-3 px-4 sm:px-7 py-4 border-r border-[#f5edd8] hover:bg-[#fdfaf3] transition-colors"
+        >
+          <div
+            class="w-10 h-10 rounded bg-[#FDF6E3] flex items-center justify-center text-gold flex-shrink-0"
+          >
+            <i class="fa-solid fa-rotate-left text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-ink">Easy Returns</h4>
+            <p class="text-[10px] text-muted">14-day returns</p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-3 px-4 sm:px-7 py-4 hover:bg-[#fdfaf3] transition-colors"
+        >
+          <div
+            class="w-10 h-10 rounded bg-[#FDF6E3] flex items-center justify-center text-gold flex-shrink-0"
+          >
+            <i class="fa-solid fa-headset text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-ink">Expert Help</h4>
+            <p class="text-[10px] text-muted">Live consultation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div
+        class="px-4 sm:px-8 lg:px-10 py-10 sm:py-14"
+        style="background: linear-gradient(180deg, #faf5e8 0%, #fdfbf7 100%)"
+      >
+        <div class="text-center mb-8">
+          <h2
+            class="font-serif text-3xl sm:text-4xl font-light tracking-wide text-ink mb-2"
+          >
+            Shop by Fragrance Family
+          </h2>
+          <p class="text-muted text-sm tracking-wide">
+            From delicate florals to deep ouds
+          </p>
+          <div class="section-line mx-auto mt-3"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-6 text-center cursor-pointer hover:-translate-y-1 hover:border-gold hover:shadow-lg transition-all relative overflow-hidden group"
+            onclick="go('shop', 'floral')"
+          >
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              style="background: linear-gradient(135deg, #fdf6e3, #fff)"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="w-14 h-14 rounded-lg bg-[#FDF6E3] border border-[#e8d9b0] flex items-center justify-center mx-auto mb-3 text-gold text-2xl"
+              >
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <h4
+                class="font-serif text-base font-semibold mb-1.5 tracking-wide"
+              >
+                Floral
+              </h4>
+              <p class="text-[11px] text-muted mb-3 leading-relaxed">
+                Rose, jasmine & tuberose — feminine and eternally elegant.
+              </p>
+              <div class="flex flex-wrap gap-1.5 justify-center mb-3">
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-rose mr-1 text-[9px]"></i>Rose</span
+                >
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-leaf mr-1 text-[9px]"></i>Jasmine</span
+                >
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-flower mr-1 text-[9px]"></i>Iris</span
+                >
+              </div>
+              <span
+                class="inline-block bg-gold text-white text-[10px] font-bold px-3 py-1 rounded tracking-wide"
+                >18 fragrances →</span
+              >
+            </div>
+          </div>
+          <div
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-6 text-center cursor-pointer hover:-translate-y-1 hover:border-gold hover:shadow-lg transition-all relative overflow-hidden group"
+            onclick="go('shop', 'woody')"
+          >
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              style="background: linear-gradient(135deg, #fdf6e3, #fff)"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="w-14 h-14 rounded-lg bg-[#FDF6E3] border border-[#e8d9b0] flex items-center justify-center mx-auto mb-3 text-gold text-2xl"
+              >
+                <i class="fa-solid fa-tree"></i>
+              </div>
+              <h4
+                class="font-serif text-base font-semibold mb-1.5 tracking-wide"
+              >
+                Woody &amp; Oud
+              </h4>
+              <p class="text-[11px] text-muted mb-3 leading-relaxed">
+                Rich cedarwood, sandalwood &amp; rare Arabian oud.
+              </p>
+              <div class="flex flex-wrap gap-1.5 justify-center mb-3">
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-mountain mr-1 text-[9px]"></i
+                  >Cedar</span
+                >
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-fire mr-1 text-[9px]"></i>Oud</span
+                >
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-wind mr-1 text-[9px]"></i>Vetiver</span
+                >
+              </div>
+              <span
+                class="inline-block bg-gold text-white text-[10px] font-bold px-3 py-1 rounded tracking-wide"
+                >22 fragrances →</span
+              >
+            </div>
+          </div>
+          <div
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-6 text-center cursor-pointer hover:-translate-y-1 hover:border-gold hover:shadow-lg transition-all relative overflow-hidden group"
+            onclick="go('shop', 'oriental')"
+          >
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              style="background: linear-gradient(135deg, #fdf6e3, #fff)"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="w-14 h-14 rounded-lg bg-[#FDF6E3] border border-[#e8d9b0] flex items-center justify-center mx-auto mb-3 text-gold text-2xl"
+              >
+                <i class="fa-solid fa-moon"></i>
+              </div>
+              <h4
+                class="font-serif text-base font-semibold mb-1.5 tracking-wide"
+              >
+                Oriental &amp; Spicy
+              </h4>
+              <p class="text-[11px] text-muted mb-3 leading-relaxed">
+                Warm amber, vanilla &amp; exotic spices — seductive.
+              </p>
+              <div class="flex flex-wrap gap-1.5 justify-center mb-3">
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-sun mr-1 text-[9px]"></i>Amber</span
+                >
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-pepper-hot mr-1 text-[9px]"></i
+                  >Spice</span
+                >
+                <span
+                  class="bg-[#FDF6E3] text-[#5a3d0a] text-[10px] font-semibold px-2 py-0.5 rounded"
+                  ><i class="fa-solid fa-circle-dot mr-1 text-[9px]"></i
+                  >Musk</span
+                >
+              </div>
+              <span
+                class="inline-block bg-gold text-white text-[10px] font-bold px-3 py-1 rounded tracking-wide"
+                >16 fragrances →</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
+          <div
+            onclick="go('shop', 'fresh')"
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-3 sm:p-4 text-center cursor-pointer hover:border-gold hover:bg-[#FDF6E3] hover:-translate-y-1 transition-all"
+          >
+            <div
+              class="w-9 h-9 rounded bg-[#FDF6E3] flex items-center justify-center mx-auto mb-2 text-gold"
+            >
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <h4 class="text-[11px] font-bold">Fresh</h4>
+            <p class="text-[10px] text-muted mt-0.5 hidden sm:block">Citrus</p>
+          </div>
+          <div
+            onclick="go('shop', 'gourmand')"
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-3 sm:p-4 text-center cursor-pointer hover:border-gold hover:bg-[#FDF6E3] hover:-translate-y-1 transition-all"
+          >
+            <div
+              class="w-9 h-9 rounded bg-[#FDF6E3] flex items-center justify-center mx-auto mb-2 text-gold"
+            >
+              <i class="fa-solid fa-jar"></i>
+            </div>
+            <h4 class="text-[11px] font-bold">Gourmand</h4>
+            <p class="text-[10px] text-muted mt-0.5 hidden sm:block">Sweet</p>
+          </div>
+          <div
+            onclick="go('shop', 'musk')"
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-3 sm:p-4 text-center cursor-pointer hover:border-gold hover:bg-[#FDF6E3] hover:-translate-y-1 transition-all"
+          >
+            <div
+              class="w-9 h-9 rounded bg-[#FDF6E3] flex items-center justify-center mx-auto mb-2 text-gold"
+            >
+              <i class="fa-solid fa-circle-half-stroke"></i>
+            </div>
+            <h4 class="text-[11px] font-bold">Musk</h4>
+            <p class="text-[10px] text-muted mt-0.5 hidden sm:block">Soft</p>
+          </div>
+          <div
+            onclick="go('shop', 'floral')"
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-3 sm:p-4 text-center cursor-pointer hover:border-gold hover:bg-[#FDF6E3] hover:-translate-y-1 transition-all"
+          >
+            <div
+              class="w-9 h-9 rounded bg-[#FDF6E3] flex items-center justify-center mx-auto mb-2 text-gold"
+            >
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h4 class="text-[11px] font-bold">Floral</h4>
+            <p class="text-[10px] text-muted mt-0.5 hidden sm:block">Rose</p>
+          </div>
+          <div
+            onclick="go('shop', 'woody')"
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-3 sm:p-4 text-center cursor-pointer hover:border-gold hover:bg-[#FDF6E3] hover:-translate-y-1 transition-all"
+          >
+            <div
+              class="w-9 h-9 rounded bg-[#FDF6E3] flex items-center justify-center mx-auto mb-2 text-gold"
+            >
+              <i class="fa-solid fa-tree"></i>
+            </div>
+            <h4 class="text-[11px] font-bold">Woody</h4>
+            <p class="text-[10px] text-muted mt-0.5 hidden sm:block">Oud</p>
+          </div>
+          <div
+            onclick="go('shop', 'all')"
+            class="bg-white rounded border-[1.5px] border-[#ede5d4] p-3 sm:p-4 text-center cursor-pointer hover:border-gold hover:bg-[#FDF6E3] hover:-translate-y-1 transition-all"
+          >
+            <div
+              class="w-9 h-9 rounded bg-[#FDF6E3] flex items-center justify-center mx-auto mb-2 text-gold"
+            >
+              <i class="fa-solid fa-grid-2"></i>
+            </div>
+            <h4 class="text-[11px] font-bold">All</h4>
+            <p class="text-[10px] text-muted mt-0.5 hidden sm:block">Browse</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT SECTIONS -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between px-4 sm:px-8 lg:px-10 pt-8 pb-4 gap-3"
+      >
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-light tracking-wide">
+            <i class="fa-solid fa-seedling text-gold mr-2 text-lg"></i>Floral
+            Collection
+          </h2>
+          <div class="section-line mt-2"></div>
+        </div>
+        <button
+          onclick="go('shop', 'floral')"
+          class="self-start sm:self-auto border-[1.5px] border-gold text-gold text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded hover:bg-gold hover:text-white transition-all"
+        >
+          View All <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pb-8"
+        id="homeFloral"
+      ></div>
+
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between px-4 sm:px-8 lg:px-10 pt-4 pb-4 gap-3"
+      >
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-light tracking-wide">
+            <i class="fa-solid fa-tree text-gold mr-2 text-lg"></i>Woody &amp;
+            Oud
+          </h2>
+          <div class="section-line mt-2"></div>
+        </div>
+        <button
+          onclick="go('shop', 'woody')"
+          class="self-start sm:self-auto border-[1.5px] border-gold text-gold text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded hover:bg-gold hover:text-white transition-all"
+        >
+          View All <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pb-8"
+        id="homeWoody"
+      ></div>
+
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between px-4 sm:px-8 lg:px-10 pt-4 pb-4 gap-3"
+      >
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-light tracking-wide">
+            <i class="fa-solid fa-moon text-gold mr-2 text-lg"></i>Oriental
+            &amp; Spicy
+          </h2>
+          <div class="section-line mt-2"></div>
+        </div>
+        <button
+          onclick="go('shop', 'oriental')"
+          class="self-start sm:self-auto border-[1.5px] border-gold text-gold text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded hover:bg-gold hover:text-white transition-all"
+        >
+          View All <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pb-8"
+        id="homeOriental"
+      ></div>
+
+      <!-- PROMOS -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 px-4 sm:px-8 lg:px-10 pb-10"
+      >
+        <div
+          class="relative rounded overflow-hidden h-44 sm:h-48 cursor-pointer group"
+          onclick="go('shop', 'floral')"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1700665053090-e64274eeba84?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0"
+            style="
+              background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.6),
+                transparent 60%
+              );
+            "
+          ></div>
+          <div class="absolute bottom-4 left-4 bg-white/93 rounded px-4 py-2.5">
+            <h3 class="font-serif text-sm font-bold text-ink">
+              La Rose Éternelle
+            </h3>
+            <p
+              class="text-[11px] text-gold font-semibold mt-0.5 uppercase tracking-widest"
+            >
+              20% OFF
+            </p>
+          </div>
+        </div>
+        <div
+          class="relative rounded overflow-hidden h-44 sm:h-48 cursor-pointer group"
+          onclick="go('shop', 'woody')"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=300&fit=crop"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0"
+            style="
+              background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.6),
+                transparent 60%
+              );
+            "
+          ></div>
+          <div class="absolute bottom-4 left-4 bg-white/93 rounded px-4 py-2.5">
+            <h3 class="font-serif text-sm font-bold text-ink">Arabian Oud</h3>
+            <p
+              class="text-[11px] text-gold font-semibold mt-0.5 uppercase tracking-widest"
+            >
+              New Arrivals
+            </p>
+          </div>
+        </div>
+        <div
+          class="relative rounded overflow-hidden h-44 sm:h-48 cursor-pointer group"
+          onclick="go('shop', 'all')"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1608828201325-cfc4c1cc6ef9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0"
+            style="
+              background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.6),
+                transparent 60%
+              );
+            "
+          ></div>
+          <div class="absolute bottom-4 left-4 bg-white/93 rounded px-4 py-2.5">
+            <h3 class="font-serif text-sm font-bold text-ink">Gift Sets</h3>
+            <p
+              class="text-[11px] text-gold font-semibold mt-0.5 uppercase tracking-widest"
+            >
+              Buy 2 Get 1
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div
+        class="relative overflow-hidden py-14 px-4 sm:px-8 text-center"
+        style="background: linear-gradient(135deg, #1c1408, #2a1d0b)"
+      >
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="
+            background: radial-gradient(
+              ellipse at 50% 0%,
+              rgba(201, 168, 76, 0.07) 0%,
+              transparent 70%
+            );
+          "
+        ></div>
+        <div class="relative z-10 max-w-lg mx-auto">
+          <i
+            class="fa-solid fa-envelope-open text-gold-light text-3xl mb-4 block"
+          ></i>
+          <h2
+            class="font-serif text-2xl sm:text-3xl font-light text-white tracking-wide mb-2"
+          >
+            Enter Our World of Scent
+          </h2>
+          <p class="text-[#9a8060] text-sm mb-6">
+            Subscribe for exclusive launches &amp; fragrance guides from our
+            master perfumers
+          </p>
+          <div
+            class="flex overflow-hidden rounded border border-[rgba(201,168,76,.3)]"
+            style="background: rgba(255, 255, 255, 0.06)"
+          >
+            <input
+              type="email"
+              id="nlEmail"
+              placeholder="Your email address…"
+              class="flex-1 bg-transparent border-none outline-none px-4 py-3.5 text-white text-sm placeholder-[rgba(201,168,76,.4)] font-sans min-w-0"
+            />
+            <button
+              onclick="toast('Welcome to Maison Lumière ✨', 'success')"
+              class="bg-gold-light text-[#1a0f00] px-4 sm:px-6 py-3.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest hover:bg-gold transition-colors whitespace-nowrap"
+            >
+              <i class="fa-solid fa-paper-plane mr-1"></i>Subscribe
+            </button>
+          </div>
+          <p class="text-[#6a5a40] text-[11px] mt-3">
+            <i class="fa-solid fa-lock text-gold-light mr-1"></i>No spam.
+            Unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div
+        class="grid grid-cols-2 sm:grid-cols-4 text-center py-12 px-4 relative"
+        style="background: #0d0a07"
+      >
+        <div class="py-4">
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-white">
+            8K+
+          </h2>
+          <p class="text-[#7a6040] text-[10px] mt-2 uppercase tracking-widest">
+            Loyal Clients
+          </p>
+        </div>
+        <div class="py-4 border-l border-white/10">
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-white">
+            120+
+          </h2>
+          <p class="text-[#7a6040] text-[10px] mt-2 uppercase tracking-widest">
+            Fragrances
+          </p>
+        </div>
+        <div class="py-4 border-l border-white/10 border-t sm:border-t-0">
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-white">
+            30+
+          </h2>
+          <p class="text-[#7a6040] text-[10px] mt-2 uppercase tracking-widest">
+            Countries
+          </p>
+        </div>
+        <div class="py-4 border-l border-white/10 border-t sm:border-t-0">
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-white">
+            4.9★
+          </h2>
+          <p class="text-[#7a6040] text-[10px] mt-2 uppercase tracking-widest">
+            Avg Rating
+          </p>
+        </div>
+      </div>
+      <div id="homeFooter"></div>
+    </div>
+
+    <!-- ===== SHOP PAGE ===== -->
+    <div class="page" id="page-shop">
+      <div
+        id="shopBc"
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Collection</span>
+      </div>
+      <div class="px-4 sm:px-8 py-5">
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-3"
+        >
+          <div>
+            <h2
+              class="font-serif text-2xl sm:text-3xl font-light tracking-wide"
+              id="shopTitle"
+            >
+              All Fragrances
+            </h2>
+            <p
+              class="text-muted text-[11px] mt-1 uppercase tracking-wider"
+              id="shopCount"
+            ></p>
+          </div>
+          <div class="flex gap-2 items-center flex-wrap">
+            <div
+              class="flex bg-white border border-[#ede5d4] rounded overflow-hidden items-center px-3 gap-2 h-9"
+            >
+              <i class="fa-solid fa-magnifying-glass text-muted text-xs"></i
+              ><input
+                type="text"
+                id="shopSearch"
+                placeholder="Search…"
+                oninput="shopSearchFn()"
+                class="border-none outline-none text-sm font-sans w-36 sm:w-44"
+              />
+            </div>
+            <select
+              onchange="sortShop(this.value)"
+              class="border border-[#ede5d4] rounded px-3 h-9 text-xs font-sans text-ink outline-none cursor-pointer"
+            >
+              <option value="default">Sort: Default</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+              <option value="name">Name A–Z</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-2 flex-wrap mb-5" id="shopCats">
+          <button
+            class="scat active text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-gold bg-gold text-white transition-all"
+            onclick="filterShop('all', this)"
+          >
+            <i class="fa-solid fa-grid-2 mr-1"></i>All
+          </button>
+          <button
+            class="scat text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-[#ede5d4] text-muted hover:bg-gold hover:text-white hover:border-gold transition-all"
+            onclick="filterShop('floral', this)"
+          >
+            <i class="fa-solid fa-seedling mr-1"></i>Floral
+          </button>
+          <button
+            class="scat text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-[#ede5d4] text-muted hover:bg-gold hover:text-white hover:border-gold transition-all"
+            onclick="filterShop('woody', this)"
+          >
+            <i class="fa-solid fa-tree mr-1"></i>Woody
+          </button>
+          <button
+            class="scat text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-[#ede5d4] text-muted hover:bg-gold hover:text-white hover:border-gold transition-all"
+            onclick="filterShop('oriental', this)"
+          >
+            <i class="fa-solid fa-moon mr-1"></i>Oriental
+          </button>
+          <button
+            class="scat text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-[#ede5d4] text-muted hover:bg-gold hover:text-white hover:border-gold transition-all"
+            onclick="filterShop('fresh', this)"
+          >
+            <i class="fa-solid fa-droplet mr-1"></i>Fresh
+          </button>
+          <button
+            class="scat text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-[#ede5d4] text-muted hover:bg-gold hover:text-white hover:border-gold transition-all"
+            onclick="filterShop('musk', this)"
+          >
+            <i class="fa-solid fa-circle-half-stroke mr-1"></i>Musk
+          </button>
+          <button
+            class="scat text-[10px] font-bold uppercase tracking-widest px-3 sm:px-4 py-1.5 rounded border-[1.5px] border-[#ede5d4] text-muted hover:bg-gold hover:text-white hover:border-gold transition-all"
+            onclick="filterShop('gourmand', this)"
+          >
+            <i class="fa-solid fa-jar mr-1"></i>Gourmand
+          </button>
+        </div>
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
+          id="shopGrid"
+        ></div>
+      </div>
+      <div id="shopFooter"></div>
+    </div>
+
+    <!-- ===== DETAIL PAGE ===== -->
+    <div class="page" id="page-detail">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest flex-wrap"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><a
+          onclick="go('shop', 'all')"
+          class="text-gold cursor-pointer font-semibold"
+          >Collection</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span id="detailBc">Fragrance</span>
+      </div>
+      <div class="px-4 sm:px-8 py-5">
+        <button
+          onclick="go('shop', 'all')"
+          class="flex items-center gap-2 text-gold text-xs font-semibold mb-5 cursor-pointer uppercase tracking-widest hover:text-gold-dark transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left"></i>Back to Collection
+        </button>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-9 bg-white rounded p-4 sm:p-8 border border-[#ede5d4]"
+        >
+          <div class="rounded overflow-hidden h-64 sm:h-[360px] bg-[#f9f5ec]">
+            <img id="dImg" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <div
+              class="text-[10px] text-gold-light font-bold uppercase tracking-[2px] mb-2"
+              id="dCat"
+            ></div>
+            <h1
+              class="font-serif text-2xl sm:text-3xl font-light tracking-wide mb-2"
+              id="dName"
+            ></h1>
+            <div class="text-gold-light text-sm mb-1" id="dStars"></div>
+            <div class="text-xs text-muted mb-4" id="dRev"></div>
+            <div
+              class="font-serif text-3xl font-light text-gold mb-1"
+              id="dPrice"
+            ></div>
+            <div
+              class="text-sm text-[#aaa] line-through mb-4 hidden"
+              id="dOrig"
+            ></div>
+            <div
+              class="text-sm text-muted leading-relaxed mb-4"
+              id="dDesc"
+            ></div>
+            <div class="flex gap-2 flex-wrap mb-5" id="dTags"></div>
+            <div class="flex items-center gap-3 mb-5">
+              <span class="text-[11px] font-bold uppercase tracking-widest"
+                >Qty</span
+              >
+              <div
+                class="flex items-center gap-2 border border-[#ede5d4] rounded px-3 py-0.5"
+              >
+                <button class="qty-btn" onclick="chDQ(-1)">−</button>
+                <span
+                  id="dQty"
+                  class="text-sm font-bold min-w-[24px] text-center"
+                  >1</span
+                >
+                <button class="qty-btn" onclick="chDQ(1)">+</button>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button
+                onclick="addDetailToCart()"
+                class="flex-1 bg-gold text-white py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+              >
+                <i class="fa-solid fa-bag-shopping mr-2"></i>Add to Cart
+              </button>
+              <button
+                id="dWish"
+                onclick="toggleDetailWish()"
+                class="wish-btn bg-white border-[1.5px] border-[#ede5d4] px-4 py-3 rounded text-base cursor-pointer text-[#bbb] hover:text-red-400 transition-all"
+              >
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <h3
+          class="font-serif text-xl sm:text-2xl font-light tracking-wide pt-7 pb-4"
+        >
+          You May Also Love
+        </h3>
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
+          id="relatedGrid"
+        ></div>
+      </div>
+      <div id="detailFooter"></div>
+    </div>
+
+    <!-- ===== WISHLIST ===== -->
+    <div class="page" id="page-wishlist">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Wishlist</span>
+      </div>
+      <div class="px-4 sm:px-8 py-5 flex items-center justify-between">
+        <h2 class="font-serif text-2xl sm:text-3xl font-light tracking-wide">
+          <i class="fa-regular fa-heart text-gold-light mr-2"></i>My Wishlist
+        </h2>
+        <button
+          onclick="clearWish()"
+          class="border border-[#ede5d4] rounded px-3 py-1.5 text-[11px] text-muted uppercase tracking-widest cursor-pointer hover:border-muted transition-colors"
+        >
+          Clear All
+        </button>
+      </div>
+      <div
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-8 pb-10"
+        id="wishGrid"
+      ></div>
+      <div id="wishEmpty" class="hidden text-center py-16 px-4">
+        <i class="fa-regular fa-heart text-5xl text-[#ddd] mb-4 block"></i>
+        <p class="font-serif text-lg font-light mb-4">Your wishlist is empty</p>
+        <button
+          onclick="go('shop', 'all')"
+          class="bg-gold text-white px-7 py-3 rounded text-[11px] font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+        >
+          Browse Collection
+        </button>
+      </div>
+      <div id="wishFooter"></div>
+    </div>
+
+    <!-- ===== CART ===== -->
+    <div class="page" id="page-cartpage">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i><span>Cart</span>
+      </div>
+      <div class="px-4 sm:px-8 py-5">
+        <h2
+          class="font-serif text-2xl sm:text-3xl font-light tracking-wide mb-5"
+        >
+          <i class="fa-solid fa-bag-shopping text-gold mr-2"></i>Shopping Cart
+        </h2>
+        <div id="cartPgContent"></div>
+      </div>
+      <div id="cartFooter"></div>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <div class="page" id="page-contact">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Contact</span>
+      </div>
+      <div class="px-4 sm:px-8 py-6">
+        <h2
+          class="font-serif text-2xl sm:text-3xl font-light tracking-wide mb-1"
+        >
+          Get in Touch
+        </h2>
+        <p class="text-muted text-sm mb-6">
+          Our fragrance consultants are here to help.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded border border-[#ede5d4] p-5 sm:p-7">
+            <h3 class="font-serif text-xl font-light mb-4">Send a Message</h3>
+            <div class="mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Full Name</label
+              ><input
+                type="text"
+                id="cn"
+                placeholder="Your full name"
+                class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm"
+              />
+            </div>
+            <div class="mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Email</label
+              ><input
+                type="email"
+                id="ce"
+                placeholder="your@email.com"
+                class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm"
+              />
+            </div>
+            <div class="mb-3">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Subject</label
+              ><input
+                type="text"
+                id="cs"
+                placeholder="How can we help?"
+                class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm"
+              />
+            </div>
+            <div class="mb-5">
+              <label
+                class="block text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                >Message</label
+              ><textarea
+                id="cm"
+                rows="4"
+                placeholder="Write your message…"
+                class="inp w-full px-3.5 py-2.5 border border-[#ede5d4] rounded text-sm resize-y"
+              ></textarea>
+            </div>
+            <button
+              onclick="sendContact()"
+              class="w-full bg-gold text-white py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+            >
+              <i class="fa-solid fa-paper-plane mr-2"></i>Send Message
+            </button>
+            <div
+              class="hidden text-xs mt-2 px-3 py-2 rounded text-center"
+              id="contactMsg"
+            ></div>
+          </div>
+          <div
+            class="rounded p-5 sm:p-7"
+            style="background: linear-gradient(135deg, #1c1408, #2d1d0a)"
+          >
+            <h3 class="font-serif text-xl font-light text-white mb-5">
+              Contact Info
+            </h3>
+            <div class="flex items-start gap-3 mb-4">
+              <div
+                class="w-9 h-9 rounded bg-[rgba(201,168,76,.15)] flex items-center justify-center flex-shrink-0 text-gold-light"
+              >
+                <i class="fa-solid fa-location-dot text-sm"></i>
+              </div>
+              <div>
+                <h4
+                  class="text-[11px] font-bold text-white uppercase tracking-wide mb-1"
+                >
+                  Atelier
+                </h4>
+                <p class="text-[12px] text-[#9a8060]">
+                  14 Rue de la Paix, 75001 Paris, France
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 mb-4">
+              <div
+                class="w-9 h-9 rounded bg-[rgba(201,168,76,.15)] flex items-center justify-center flex-shrink-0 text-gold-light"
+              >
+                <i class="fa-solid fa-envelope text-sm"></i>
+              </div>
+              <div>
+                <h4
+                  class="text-[11px] font-bold text-white uppercase tracking-wide mb-1"
+                >
+                  Email
+                </h4>
+                <p class="text-[12px] text-[#9a8060]">
+                  contact@maisonlumiere.com
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 mb-4">
+              <div
+                class="w-9 h-9 rounded bg-[rgba(201,168,76,.15)] flex items-center justify-center flex-shrink-0 text-gold-light"
+              >
+                <i class="fa-solid fa-phone text-sm"></i>
+              </div>
+              <div>
+                <h4
+                  class="text-[11px] font-bold text-white uppercase tracking-wide mb-1"
+                >
+                  Phone
+                </h4>
+                <p class="text-[12px] text-[#9a8060]">+33 1 23 45 67 89</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div
+                class="w-9 h-9 rounded bg-[rgba(201,168,76,.15)] flex items-center justify-center flex-shrink-0 text-gold-light"
+              >
+                <i class="fa-regular fa-clock text-sm"></i>
+              </div>
+              <div>
+                <h4
+                  class="text-[11px] font-bold text-white uppercase tracking-wide mb-1"
+                >
+                  Hours
+                </h4>
+                <p class="text-[12px] text-[#9a8060]">
+                  Mon–Sat: 10am – 7pm CET
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="contactFooter"></div>
+    </div>
+
+    <!-- ===== FRAGRANCE GUIDE ===== -->
+    <div class="page" id="page-guide">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Fragrance Guide</span>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 py-10">
+        <div class="text-center mb-10">
+          <i class="fa-solid fa-book-open text-gold text-3xl mb-3 block"></i>
+          <h1
+            class="font-serif text-3xl sm:text-4xl font-light tracking-wide mb-2"
+          >
+            The Fragrance Guide
+          </h1>
+          <p class="text-muted text-sm">
+            Everything you need to know about choosing your perfect scent
+          </p>
+          <div class="section-line mx-auto mt-3"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <div
+              class="w-11 h-11 rounded bg-[#FDF6E3] flex items-center justify-center text-gold mb-4"
+            >
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="font-serif text-lg font-light mb-3">
+              Fragrance Concentration
+            </h3>
+            <div class="space-y-3 text-sm text-muted">
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Extrait de Parfum</strong> — 20–40%
+                  concentration, lasts 8–12 hours. The most intense and
+                  long-lasting.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Eau de Parfum (EDP)</strong> — 15–20%
+                  concentration, lasts 6–8 hours. Rich and elegant.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Eau de Toilette (EDT)</strong> —
+                  5–15% concentration, lasts 4–6 hours. Light and fresh.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <div
+              class="w-11 h-11 rounded bg-[#FDF6E3] flex items-center justify-center text-gold mb-4"
+            >
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h3 class="font-serif text-lg font-light mb-3">Fragrance Notes</h3>
+            <div class="space-y-3 text-sm text-muted">
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Top Notes</strong> — What you smell
+                  immediately (citrus, herbs). Lasts 15–30 minutes.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Heart Notes</strong> — The core of
+                  the fragrance (florals, spices). Lasts 3–4 hours.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Base Notes</strong> — The lasting
+                  impression (woods, musk). Lasts 6+ hours.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <div
+              class="w-11 h-11 rounded bg-[#FDF6E3] flex items-center justify-center text-gold mb-4"
+            >
+              <i class="fa-solid fa-spray-can"></i>
+            </div>
+            <h3 class="font-serif text-lg font-light mb-3">How to Apply</h3>
+            <div class="space-y-3 text-sm text-muted">
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  Spray on <strong class="text-ink">pulse points</strong> —
+                  wrists, neck, behind ears, inner elbows.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  <strong class="text-ink">Do not rub</strong> after applying —
+                  it breaks down the molecules.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  Apply to
+                  <strong class="text-ink">moisturized skin</strong> for
+                  longer-lasting scent.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <div
+              class="w-11 h-11 rounded bg-[#FDF6E3] flex items-center justify-center text-gold mb-4"
+            >
+              <i class="fa-solid fa-temperature-low"></i>
+            </div>
+            <h3 class="font-serif text-lg font-light mb-3">Storage Tips</h3>
+            <div class="space-y-3 text-sm text-muted">
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  Store away from
+                  <strong class="text-ink">direct sunlight</strong> and heat — a
+                  cool, dark drawer is ideal.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  Keep the <strong class="text-ink">original bottle</strong> to
+                  minimize air exposure.
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-gold mt-1.5 flex-shrink-0"
+                ></div>
+                <div>
+                  Most fragrances last
+                  <strong class="text-ink">3–5 years</strong> when stored
+                  properly.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-[#FDF6E3] border border-[#e0c97a] rounded p-6 text-center"
+        >
+          <i class="fa-solid fa-comments text-gold text-2xl mb-3 block"></i>
+          <h3 class="font-serif text-xl font-light mb-2">
+            Need Personalised Advice?
+          </h3>
+          <p class="text-muted text-sm mb-4">
+            Our fragrance experts are available for 1-on-1 consultations to help
+            you find your perfect scent.
+          </p>
+          <button
+            onclick="go('contact')"
+            class="bg-gold text-white px-7 py-2.5 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+          >
+            <i class="fa-solid fa-envelope mr-2"></i>Contact an Expert
+          </button>
+        </div>
+      </div>
+      <div id="guideFooter"></div>
+    </div>
+
+    <!-- ===== ORDER HISTORY ===== -->
+    <div class="page" id="page-orders">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Order History</span>
+      </div>
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 py-10">
+        <div class="flex items-center gap-3 mb-6">
+          <i class="fa-solid fa-box text-gold text-2xl"></i>
+          <h1 class="font-serif text-2xl sm:text-3xl font-light tracking-wide">
+            Order History
+          </h1>
+        </div>
+        <div id="ordersContent"></div>
+      </div>
+      <div id="ordersFooter"></div>
+    </div>
+
+    <!-- ===== PRIVACY POLICY ===== -->
+    <div class="page" id="page-privacy">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Privacy Policy</span>
+      </div>
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 py-10">
+        <div class="text-center mb-8">
+          <i
+            class="fa-solid fa-shield-halved text-gold text-3xl mb-3 block"
+          ></i>
+          <h1
+            class="font-serif text-3xl sm:text-4xl font-light tracking-wide mb-2"
+          >
+            Privacy Policy
+          </h1>
+          <p class="text-muted text-sm">Last updated: June 2026</p>
+          <div class="section-line mx-auto mt-3"></div>
+        </div>
+        <div class="space-y-6 text-sm text-muted leading-relaxed">
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-circle-info text-gold text-sm"></i
+              >Information We Collect
+            </h3>
+            <p>
+              We collect information you provide directly to us, including your
+              name, email address, postal address, phone number, and payment
+              information when you make a purchase. We also collect information
+              about your interactions with our website and products.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-gear text-gold text-sm"></i>How We Use Your
+              Information
+            </h3>
+            <p>
+              We use your information to process orders, send order
+              confirmations, provide customer support, send promotional
+              communications (with your consent), improve our services, and
+              comply with legal obligations.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-share-nodes text-gold text-sm"></i
+              >Information Sharing
+            </h3>
+            <p>
+              We do not sell or rent your personal information to third parties.
+              We may share information with service providers who assist in our
+              operations (payment processors, shipping companies) under strict
+              confidentiality agreements.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-lock text-gold text-sm"></i>Data Security
+            </h3>
+            <p>
+              We implement industry-standard security measures to protect your
+              personal information. All payment transactions are encrypted using
+              SSL technology. However, no method of transmission over the
+              Internet is 100% secure.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-user-check text-gold text-sm"></i>Your
+              Rights
+            </h3>
+            <p>
+              You have the right to access, correct, or delete your personal
+              information. You may opt out of promotional emails at any time. To
+              exercise these rights, contact us at privacy@maisonlumiere.com or
+              visit our contact page.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div id="privacyFooter"></div>
+    </div>
+
+    <!-- ===== TERMS ===== -->
+    <div class="page" id="page-terms">
+      <div
+        class="px-4 sm:px-8 py-2.5 text-[10px] text-muted flex items-center gap-2 bg-white border-b border-[#f5edd8] uppercase tracking-widest"
+      >
+        <a onclick="go('home')" class="text-gold cursor-pointer font-semibold"
+          >Home</a
+        ><i class="fa-solid fa-chevron-right text-[8px]"></i
+        ><span>Terms &amp; Conditions</span>
+      </div>
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 py-10">
+        <div class="text-center mb-8">
+          <i class="fa-solid fa-file-lines text-gold text-3xl mb-3 block"></i>
+          <h1
+            class="font-serif text-3xl sm:text-4xl font-light tracking-wide mb-2"
+          >
+            Terms &amp; Conditions
+          </h1>
+          <p class="text-muted text-sm">Last updated: June 2026</p>
+          <div class="section-line mx-auto mt-3"></div>
+        </div>
+        <div class="space-y-5 text-sm text-muted leading-relaxed">
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-handshake text-gold text-sm"></i>Agreement
+              to Terms
+            </h3>
+            <p>
+              By accessing and using Maison Lumière's website and services, you
+              accept and agree to be bound by these Terms and Conditions. If you
+              disagree with any part, you may not access our services.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-bag-shopping text-gold text-sm"></i>Orders
+              &amp; Payments
+            </h3>
+            <p>
+              All orders are subject to availability. We reserve the right to
+              refuse or cancel any order. Payment must be received in full
+              before shipment. Prices are subject to change without notice. All
+              transactions are in USD unless otherwise specified.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-truck text-gold text-sm"></i>Shipping &amp;
+              Delivery
+            </h3>
+            <p>
+              We ship worldwide. Delivery times vary by location (3–7 business
+              days domestic, 7–21 days international). Free shipping on orders
+              over $120. We are not responsible for delays caused by customs or
+              third-party carriers.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-rotate-left text-gold text-sm"></i>Returns
+              &amp; Refunds
+            </h3>
+            <p>
+              We accept returns within 14 days of delivery for unopened, unused
+              products in original packaging. Sale items are final sale. Refunds
+              are processed within 5–7 business days to the original payment
+              method. Shipping costs for returns are the customer's
+              responsibility.
+            </p>
+          </div>
+          <div class="bg-white rounded border border-[#ede5d4] p-6">
+            <h3
+              class="font-serif text-lg font-light text-ink mb-3 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-copyright text-gold text-sm"></i
+              >Intellectual Property
+            </h3>
+            <p>
+              All content on this website — including text, images, logos, and
+              fragrances — is the property of Maison Lumière and protected by
+              copyright law. Unauthorized use is strictly prohibited.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div id="termsFooter"></div>
+    </div>
+
+    <!-- 404 -->
+    <div class="page" id="page-404">
+      <div class="text-center py-24 px-4">
+        <i
+          class="fa-solid fa-spray-can-sparkles text-gold text-5xl mb-4 block"
+        ></i>
+        <h1 class="font-serif text-8xl font-light text-gold leading-none">
+          404
+        </h1>
+        <h2 class="font-serif text-2xl font-light mt-3 mb-3">Page Not Found</h2>
+        <p class="text-muted text-sm mb-6">This scent has faded away…</p>
+        <button
+          onclick="go('home')"
+          class="bg-gold text-white px-8 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-gold-dark transition-colors"
+        >
+          <i class="fa-solid fa-house mr-2"></i>Go Back Home
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
